@@ -1,0 +1,57 @@
+app:
+  name: Motovers Automation
+  environment: development
+  timezone: Europe/Istanbul
+
+schedule:
+  daily_check_time: "19:00"
+  publish_interval_days: 2
+  interval_calculation: since_last_successful_publish
+
+content:
+  duration_seconds:
+    min: 60
+    max: 80
+  image_count:
+    min: 10
+    max: 15
+  aspect_ratio: "9:16"
+  resolution:
+    width: 1080
+    height: 1920
+  categories:
+    - turkey_vehicle_launches
+    - electric_vehicles
+    - classic_cars
+    - supercars
+    - motorsports
+    - automotive_technology
+    - turkey_campaigns_and_prices
+
+media:
+  require_source_url: true
+  require_usage_rights_review: true
+  reject_unknown_license: true
+  preserve_original_download: true
+
+publishing:
+  platforms:
+    - youtube_shorts
+    - instagram_reels
+  automatic_publish: true
+  require_manual_approval: false
+  prevent_duplicate_publish: true
+  reconcile_ambiguous_results: true
+
+security:
+  never_commit_secrets: true
+  require_separate_motovers_credentials: true
+
+paths:
+  database: data/motovers.db
+  logs: logs
+  research: storage/research
+  images: storage/images
+  audio: storage/audio
+  videos: storage/videos
+  published: storage/published
