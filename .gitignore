@@ -1,0 +1,35 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+token.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Runtime data and generated media
+data/
+storage/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+media/
+images/
+audio/
+videos/
+published/
+.DS_Store
+Thumbs.db
