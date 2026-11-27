@@ -1,0 +1,185 @@
+month: "2026-12"
+timezone: "Europe/Istanbul"
+status: "editorial_draft"
+cadence:
+  target_interval_hours: 48
+  proposed_dates:
+    - "2026-12-01"
+    - "2026-12-03"
+    - "2026-12-05"
+    - "2026-12-07"
+    - "2026-12-09"
+    - "2026-12-11"
+    - "2026-12-13"
+    - "2026-12-15"
+    - "2026-12-17"
+    - "2026-12-19"
+    - "2026-12-21"
+    - "2026-12-23"
+    - "2026-12-25"
+    - "2026-12-27"
+    - "2026-12-29"
+    - "2026-12-31"
+  scheduling_note: "These are proposed calendar slots. Runtime scheduling must preserve a true 48-hour interval from the last successful publication; if a slot is missed, do not publish twice to catch up."
+
+editorial_rules:
+  target_video_seconds: "60-80"
+  target_images_per_video: "10-15"
+  format: "9:16"
+  resolution: "1080x1920"
+  research_before_script: true
+  verify_current_facts_before_production: true
+  image_usage_rights_must_be_verified: true
+  unknown_image_rights_block_publication: true
+  unconfirmed_launch_dates_must_be_labeled: true
+
+entries:
+  - date: "2026-12-01"
+    category: "monthly_preview"
+    title: "Aralık 2026'da otomobil dünyasında neler olacak?"
+    angle: "Ayın lansman beklentileri, önemli otomotiv etkinlikleri, elektrikli araç gündemi ve motorsporları."
+    status: "editorial"
+    priority: "high"
+    production_note: "Açılışta ayın en güçlü üç başlığını ver; yalnızca teyitli tarihleri kesin bilgi olarak sun."
+
+  - date: "2026-12-03"
+    category: "automotive_technology"
+    title: "Automechanika Shanghai 2026: otomotivin geleceğini hangi teknolojiler şekillendiriyor?"
+    angle: "Otomotiv tedarik zinciri, yedek parça, elektrifikasyon ve servis teknolojileri."
+    status: "event_scheduled"
+    priority: "medium"
+    event_dates: "2026-12-02 to 2026-12-05"
+    sources:
+      - "https://fuarmap.com/en/sector/automotive-mobility/2026/december"
+    production_note: "Etkinlik ve katılımcı/ürün iddialarını yayın öncesinde organizatörün resmi sayfasından doğrula."
+
+  - date: "2026-12-05"
+    category: "motorsports"
+    title: "2026 Formula 1 sezon finali: Abu Dhabi'de son yarış öncesi bilmen gerekenler"
+    angle: "Yas Marina pisti, sezon finali formatı ve yarış hafta sonunun kritik noktaları."
+    status: "event_confirmed"
+    priority: "high"
+    event_dates: "2026-12-04 to 2026-12-06"
+    sources:
+      - "https://www.formula1.com/en/racing/2026/united-arab-emirates"
+      - "https://www.fia.com/news/2026-fia-sporting-calendars-approved-world-motor-sport-council"
+
+  - date: "2026-12-07"
+    category: "motorsports"
+    title: "2026 Formula 1 sezonu nasıl bitti? Sezonun kazananları ve kırılma anları"
+    angle: "Abu Dhabi GP sonucu, şampiyonluk tablosu ve sezonun öne çıkan hikâyeleri."
+    status: "result_dependent"
+    priority: "high"
+    sources:
+      - "https://www.formula1.com/en/racing/2026/united-arab-emirates"
+    production_note: "Yalnızca yarış tamamlandıktan ve resmi sonuçlar yayımlandıktan sonra üret."
+
+  - date: "2026-12-09"
+    category: "supercars_and_tuning"
+    title: "Essen Motor Show 2026: modifiye ve performans otomobillerinde öne çıkanlar"
+    angle: "Etkinlikte sergilenen otomobiller, tuning kültürü ve performans parçaları."
+    status: "event_confirmed"
+    priority: "medium"
+    event_dates: "2026-11-28 to 2026-12-06"
+    sources:
+      - "https://www.essen-motorshow.de/tickets/"
+    production_note: "Sergilenen araçları organizatörün medya merkezi ve üretici kaynaklarıyla doğrula; fotoğraf kullanım haklarını ayrıca kontrol et."
+
+  - date: "2026-12-11"
+    category: "turkey_vehicle_launches"
+    title: "Fiat Grizzly Türkiye'ye ne zaman geliyor? Bilinenler ve henüz doğrulanmayanlar"
+    angle: "Modelin Türkiye beklentisi, olası konumlandırması ve resmi açıklama ile haber iddiası arasındaki fark."
+    status: "watchlist_unconfirmed"
+    priority: "high"
+    sources:
+      - "https://arabavearaba.com/lansmanlar"
+      - "https://www.arabalar.com.tr/lansmanlar"
+    production_note: "Aralık tarihi marka tarafından doğrulanmış değil. Resmi Fiat/Tofaş açıklaması yoksa videoyu 'beklenti ve iddialar' çerçevesinde tut veya başka teyitli haberle değiştir."
+
+  - date: "2026-12-13"
+    category: "electric_vehicles"
+    title: "Soğuk havada elektrikli otomobilin menzili neden düşer?"
+    angle: "Batarya sıcaklığı, kabin ısıtması, ön koşullandırma ve kış tüketimi."
+    status: "evergreen"
+    priority: "high"
+    production_note: "Tek bir yüzdeyi bütün otomobillere genelleme; model, sıcaklık ve sürüş koşullarına göre değişimi anlat."
+
+  - date: "2026-12-15"
+    category: "electric_vehicles"
+    title: "Kia EV7 geliyor: EV6 ile EV9 arasındaki boşluğu nasıl doldurabilir?"
+    angle: "Kia'nın yeni elektrikli SUV konumlandırması ve bilinen ürün planı."
+    status: "announced_future_model"
+    priority: "medium"
+    sources:
+      - "https://www.arabalar.com.tr/lansmanlar"
+    production_note: "Satış tarihi, fiyat, menzil ve teknik özellikleri resmi açıklama olmadan kesinmiş gibi verme."
+
+  - date: "2026-12-17"
+    category: "classic_cars"
+    title: "BMW M3 E30: bir homologasyon efsanesi nasıl doğdu?"
+    angle: "DTM ve touring car kökenleri, S14 motoru, hafiflik ve klasik M3 mirası."
+    status: "evergreen"
+    priority: "medium"
+    production_note: "Motor gücü ve üretim adedi gibi teknik verileri güvenilir BMW tarihçe kaynaklarından doğrula."
+
+  - date: "2026-12-19"
+    category: "turkey_market"
+    title: "Türkiye'de Kasım 2026 otomobil satışları: pazarın kazananları"
+    angle: "ODMD verileri yayımlandıysa marka/model sıralaması ve pazar eğilimleri."
+    status: "data_dependent"
+    priority: "high"
+    sources:
+      - "https://www.odmd.org.tr/"
+    production_note: "ODMD'nin resmi Kasım 2026 raporu yayımlanmadıysa bu konuyu ertele ve teyitli bir Türkiye pazar haberiyle değiştir."
+
+  - date: "2026-12-21"
+    category: "supercars"
+    title: "Hibrit süper otomobiller: performansın yeni formülü"
+    angle: "Elektrik motorunun tork katkısı, enerji geri kazanımı ve hibrit güç aktarma sistemlerinin performansa etkisi."
+    status: "evergreen"
+    priority: "medium"
+    production_note: "Örnek otomobillerin teknik verilerini üretici kaynaklarından doğrula; farklı hibrit mimarilerini birbirine karıştırma."
+
+  - date: "2026-12-23"
+    category: "global_launches"
+    title: "Toyota Camry Japonya pazarına geri dönüyor: 23 Aralık'ta ne değişiyor?"
+    angle: "Japonya pazarı için planlanan satış başlangıcı ve modelin pazar konumu."
+    status: "reported_date_reverify"
+    priority: "medium"
+    sources:
+      - "https://www.marklines.com/en/topics_by_theme/771/new-models-technologies"
+    production_note: "Tarih ve teknik özellikleri Toyota Japonya'nın resmi duyurusuyla yeniden doğrula; kaynak teyidi bulunmazsa kesin lansman olarak sunma."
+
+  - date: "2026-12-25"
+    category: "electric_vehicles"
+    title: "Elektrikli otomobilde hızlı şarj bataryaya zarar verir mi?"
+    angle: "DC hızlı şarj, batarya sıcaklığı, şarj eğrisi ve günlük kullanım alışkanlıkları."
+    status: "evergreen"
+    priority: "high"
+    production_note: "Kullanım ömrü üzerindeki etkiyi mutlak ifadelerle anlatma; üretici tavsiyeleri ve batarya yönetim sistemini açıkla."
+
+  - date: "2026-12-27"
+    category: "turkey_market"
+    title: "2026 yıl sonu sıfır otomobil kampanyaları: teklifleri karşılaştırırken nelere bakmalı?"
+    angle: "Liste fiyatı, kredi maliyeti, takas desteği, stok ve teslimat koşulları."
+    status: "live_data_recheck"
+    priority: "high"
+    sources:
+      - "https://www.odmd.org.tr/"
+    production_note: "Her marka kampanyasını yayın günü resmi marka sayfasından doğrula; eski fiyat veya bitmiş kampanya kullanma."
+
+  - date: "2026-12-29"
+    category: "year_in_review"
+    title: "2026'nın otomobil dünyasında öne çıkan 5 teknolojik dönüşümü"
+    angle: "Elektrifikasyon, yazılım tanımlı araçlar, sürüş destekleri, batarya ve üretim teknolojileri."
+    status: "year_end_editorial"
+    priority: "medium"
+    production_note: "Yıl boyunca yayımlanmış somut gelişmelerden örnek ver; gelecek tahminlerini gerçekleşmiş olaylardan ayır."
+
+  - date: "2026-12-31"
+    category: "year_in_review"
+    title: "Motovers 2026 özel: yılın en dikkat çekici otomobilleri"
+    angle: "Yılın elektriklisi, süper otomobili, klasik yorumu, performans modeli ve en önemli otomotiv gelişmesi."
+    status: "year_end_editorial"
+    priority: "high"
+    production_note: "Seçim ölçütlerini açıkla; ödül veya resmi unvan izlenimi verme. 2027 beklentilerini ayrı bir bölümde sun."
