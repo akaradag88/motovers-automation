@@ -38,8 +38,8 @@ publishing:
   platforms:
     - youtube_shorts
     - instagram_reels
-  automatic_publish: true
-  require_manual_approval: false
+  automatic_publish: false
+  require_manual_approval: true
   prevent_duplicate_publish: true
   reconcile_ambiguous_results: true
 
