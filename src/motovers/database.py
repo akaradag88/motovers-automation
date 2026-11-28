@@ -14,6 +14,12 @@ CREATE TABLE IF NOT EXISTS content_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     content_key TEXT NOT NULL UNIQUE,
     topic TEXT NOT NULL,
+    category TEXT,
+    angle TEXT,
+    priority TEXT,
+    editorial_status TEXT,
+    production_note TEXT,
+    sources_json TEXT,
     status TEXT NOT NULL DEFAULT 'planned'
         CHECK (status IN ('planned', 'researching', 'ready', 'approved', 'published', 'blocked')),
     planned_for TEXT,
@@ -65,9 +71,25 @@ def database_path() -> Path:
 
 
 def initialize_database() -> Path:
-    """Create the local SQLite database and its tables."""
+    """Create the local SQLite database, tables, and additive column migrations."""
     path = database_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(path) as connection:
         connection.executescript(SCHEMA)
+        existing_columns = {
+            row[1] for row in connection.execute("PRAGMA table_info(content_items)")
+        }
+        migrations = {
+            "category": "TEXT",
+            "angle": "TEXT",
+            "priority": "TEXT",
+            "editorial_status": "TEXT",
+            "production_note": "TEXT",
+            "sources_json": "TEXT",
+        }
+        for column, column_type in migrations.items():
+            if column not in existing_columns:
+                connection.execute(
+                    f"ALTER TABLE content_items ADD COLUMN {column} {column_type}"
+                )
     return path
