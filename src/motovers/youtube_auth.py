@@ -2,7 +2,6 @@
 
 This module only obtains and stores OAuth credentials. It does not upload videos.
 """
-
 from __future__ import annotations
 
 import logging
@@ -20,7 +19,6 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
 ]
-
 LOGGER = logging.getLogger("motovers.youtube_auth")
 
 
@@ -34,9 +32,9 @@ def authorize() -> Credentials:
 
     credentials = None
     if TOKEN_FILE.is_file():
-        credentials = Credentials.from_authorized_user_file(
-            str(TOKEN_FILE), SCOPES
-        )
+        # Load the actual scopes stored in the token; passing SCOPES here would
+        # merely label the old token with the new requested scopes.
+        credentials = Credentials.from_authorized_user_file(str(TOKEN_FILE))
 
     granted_scopes = set(credentials.scopes or []) if credentials else set()
     missing_scopes = set(SCOPES) - granted_scopes
@@ -45,10 +43,8 @@ def authorize() -> Credentials:
         LOGGER.info("Existing YouTube OAuth credentials are valid and include all required scopes.")
         return credentials
 
-    # A refresh token cannot add newly requested scopes. Re-consent is required.
     if credentials and missing_scopes:
         LOGGER.info("Additional YouTube permission required; starting OAuth consent again.")
-
     elif credentials and credentials.expired and credentials.refresh_token:
         try:
             credentials.refresh(Request())
@@ -57,13 +53,11 @@ def authorize() -> Credentials:
                 TOKEN_FILE.write_text(credentials.to_json(), encoding="utf-8")
                 LOGGER.info("YouTube OAuth credentials refreshed successfully.")
                 return credentials
-            LOGGER.info("Refreshed credentials do not include all required scopes; re-consent required.")
+            LOGGER.info("Required scopes are missing; re-consent required.")
         except RefreshError:
             LOGGER.warning("Stored refresh token could not be refreshed; reauthorization required.")
 
-    flow = InstalledAppFlow.from_client_secrets_file(
-        str(CLIENT_FILE), SCOPES
-    )
+    flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT_FILE), SCOPES)
     credentials = flow.run_local_server(
         host="localhost",
         port=0,
