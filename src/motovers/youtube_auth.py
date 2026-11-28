@@ -1,4 +1,4 @@
-"""Authorize Motovers to upload videos to the configured YouTube account.
+"""Authorize Motovers to access and upload videos to the configured YouTube account.
 
 This module only obtains and stores OAuth credentials. It does not upload videos.
 """
@@ -16,7 +16,10 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 ROOT = Path(__file__).resolve().parents[2]
 CLIENT_FILE = ROOT / "secrets" / "youtube_oauth_client.json"
 TOKEN_FILE = ROOT / "secrets" / "youtube_token.json"
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+]
 
 LOGGER = logging.getLogger("motovers.youtube_auth")
 
@@ -35,16 +38,26 @@ def authorize() -> Credentials:
             str(TOKEN_FILE), SCOPES
         )
 
-    if credentials and credentials.valid:
-        LOGGER.info("Existing YouTube OAuth credentials are valid.")
+    granted_scopes = set(credentials.scopes or []) if credentials else set()
+    missing_scopes = set(SCOPES) - granted_scopes
+
+    if credentials and not missing_scopes and credentials.valid:
+        LOGGER.info("Existing YouTube OAuth credentials are valid and include all required scopes.")
         return credentials
 
-    if credentials and credentials.expired and credentials.refresh_token:
+    # A refresh token cannot add newly requested scopes. Re-consent is required.
+    if credentials and missing_scopes:
+        LOGGER.info("Additional YouTube permission required; starting OAuth consent again.")
+
+    elif credentials and credentials.expired and credentials.refresh_token:
         try:
             credentials.refresh(Request())
-            TOKEN_FILE.write_text(credentials.to_json(), encoding="utf-8")
-            LOGGER.info("YouTube OAuth credentials refreshed successfully.")
-            return credentials
+            refreshed_scopes = set(credentials.scopes or [])
+            if set(SCOPES).issubset(refreshed_scopes):
+                TOKEN_FILE.write_text(credentials.to_json(), encoding="utf-8")
+                LOGGER.info("YouTube OAuth credentials refreshed successfully.")
+                return credentials
+            LOGGER.info("Refreshed credentials do not include all required scopes; re-consent required.")
         except RefreshError:
             LOGGER.warning("Stored refresh token could not be refreshed; reauthorization required.")
 
